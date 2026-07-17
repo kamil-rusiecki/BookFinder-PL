@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+.wxt/
+.output/
+coverage/
+web-ext-artifacts/
+*.log
+.DS_Store
