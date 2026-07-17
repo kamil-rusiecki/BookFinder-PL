@@ -1,54 +1,69 @@
 # BookFinder PL
 
-BookFinder PL to rozszerzenie Firefox Desktop, które na stronach książek w Lubimy Czytać i Goodreads sprawdza dostępność e-booka lub audiobooka w Legimi, Storytel oraz statycznych źródłach HTML dodanych przez użytkownika.
+**English** | [Polski](./README.pl.md)
 
-## Funkcje wersji 0.1.0
+BookFinder PL is a Firefox Desktop extension that checks whether a book viewed on Lubimy Czytać or Goodreads is available as an e-book or audiobook from Legimi, Storytel, or a custom static HTML source configured by the user.
 
-- rozpoznawanie książek na Lubimy Czytać i Goodreads;
-- automatyczne wyszukiwanie po świadomej zgodzie użytkownika;
-- pewne i możliwe dopasowania zamiast bezwarunkowego używania pierwszego wyniku;
-- bezpośrednie linki do wydań cyfrowych w Legimi i polskim katalogu Storytel;
-- własne adaptery HTML z osobnym uprawnieniem do każdej domeny;
-- brak telemetrii, reklam, afiliacji i zapisywania historii wyszukiwania;
-- polski interfejs i Firefox Desktop 140 lub nowszy.
+## Features
 
-## Uruchomienie
+- recognizes individual book pages on Lubimy Czytać and Goodreads;
+- starts automatic searches only after informed user consent;
+- distinguishes confident matches from possible matches;
+- links directly to digital editions without affiliate parameters;
+- supports custom static HTML providers with per-domain permissions;
+- does not use telemetry, advertising, affiliate links, or search history;
+- provides a Polish user interface and supports Firefox Desktop 140 or later.
 
-Wymagane są Node.js oraz pnpm.
+## Privacy
+
+After consent, the extension reads the title, author, and ISBN, when available, from the open book page. It sends only these book metadata to enabled providers for a one-time availability search. It does not send the source page URL, account information, or unrelated page content.
+
+See the [privacy policy](./PRIVACY.md) for full details.
+
+## Local development
+
+Node.js and pnpm are required.
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Jeśli `pnpm` nie jest zainstalowany globalnie, użyj tych samych poleceń przez `npx`:
+If pnpm is not installed globally:
 
 ```bash
 npx pnpm@11.9.0 install --frozen-lockfile
 npx pnpm@11.9.0 dev
 ```
 
-W trybie deweloperskim WXT uruchamia Firefoxa z tymczasowo zainstalowanym rozszerzeniem. Po pierwszym uruchomieniu zaakceptuj ekran zgody, a następnie otwórz stronę konkretnej książki w Lubimy Czytać lub Goodreads.
+WXT opens Firefox with the extension installed temporarily. Accept the consent screen and open an individual book page on Lubimy Czytać or Goodreads.
 
-## Weryfikacja
+## Verification
 
 ```bash
 pnpm verify
 pnpm exec web-ext lint --source-dir .output/firefox-mv3
 ```
 
-Serwisy zewnętrzne mogą zmieniać odpowiedzi API lub strukturę HTML. Przed każdym wydaniem należy wykonać ręczny test po jednym rzeczywistym tytule na obu stronach źródłowych i u obu wbudowanych dostawców.
+External websites can change their APIs or HTML structure. Before each release, manually test one current book on both supported source websites and verify results from both built-in providers.
 
-## Własny adapter
+## Custom HTML providers
 
-Adapter wymaga szablonu wyszukiwania HTTPS oraz selektorów CSS elementu wyniku, tytułu i linku. Opcjonalnie może odczytać autora i ISBN. Placeholdery `{title}`, `{author}` i `{isbn}` są kodowane jako parametry URL. Parser nie wykonuje JavaScriptu pobranej strony i odrzuca linki prowadzące poza skonfigurowaną domenę.
+A custom provider requires an HTTPS search URL template and CSS selectors for the result item, title, and link. Author and ISBN selectors are optional. The `{title}`, `{author}`, and `{isbn}` placeholders are URL-encoded.
 
-## Budowanie wydania
+The parser does not execute JavaScript from downloaded pages and rejects result links that lead outside the configured provider domain. Websites that render results exclusively with JavaScript are not supported.
+
+## Release build
 
 ```bash
 pnpm build:firefox
 pnpm zip:firefox
-pnpm zip:sources
 ```
 
-Instrukcje dla recenzenta AMO znajdują się w [SOURCE_CODE_REVIEW.md](./SOURCE_CODE_REVIEW.md), a zasady przetwarzania danych w [PRIVACY.md](./PRIVACY.md).
+The Firefox extension package and matching source archive are created in `.output/`.
+
+Instructions for Mozilla Add-ons reviewers are available in [SOURCE_CODE_REVIEW.md](./SOURCE_CODE_REVIEW.md). The Polish AMO listing copy is in [AMO_LISTING_PL.md](./AMO_LISTING_PL.md).
+
+## Support
+
+Use [GitHub Issues](https://github.com/kamil-rusiecki/BookFinder-PL/issues) to report bugs or request features.

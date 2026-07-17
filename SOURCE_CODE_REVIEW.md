@@ -1,12 +1,12 @@
-# Instrukcja odtwarzalnego buildu dla Mozilla Add-ons
+# Reproducible build instructions for Mozilla Add-ons
 
-## Środowisko
+## Environment
 
-- Node.js 25 lub nowszy
+- Node.js 24.14.0 or later
 - pnpm 11.9.0
-- system z powłoką zgodną z POSIX
+- a system with a POSIX-compatible shell
 
-Projekt nie pobiera kodu wykonywalnego w czasie działania rozszerzenia. Wszystkie zależności są instalowane z rejestru npm i bundlowane lokalnie przez WXT.
+The extension does not download executable code at runtime. All dependencies are installed from the npm registry and bundled locally by WXT.
 
 ## Build
 
@@ -16,19 +16,36 @@ pnpm verify
 pnpm zip:firefox
 ```
 
-Wynik dla Firefox Manifest V3 powstaje w `.output/firefox-mv3/`, a archiwum wydania w `.output/`.
+The Firefox Manifest V3 build is created in `.output/firefox-mv3/`. WXT creates both the extension archive and the matching source archive in `.output/`.
 
-## Kontrola manifestu
+## Manifest review
 
-Wygenerowany `manifest.json` powinien zawierać wyłącznie uprawnienie `storage`, pięć stałych wzorców hostów używanych przez strony i wbudowanych dostawców oraz opcjonalne `https://*/*` dla domen dodawanych świadomie przez użytkownika. Nie powinien zawierać `tabs`, `cookies`, `webRequest` ani `userScripts`.
+The generated `manifest.json` should contain only the `storage` permission, five fixed host patterns used by supported book pages and built-in providers, and the optional `https://*/*` pattern for domains explicitly configured by the user. It should not contain `tabs`, `cookies`, `webRequest`, or `userScripts`.
 
-## Kontrola paczki
+The extension targets Firefox Desktop 140 or later and declares the transmitted `websiteContent` and `searchTerms` data categories using Firefox's built-in data collection consent mechanism.
+
+## Package validation
 
 ```bash
 pnpm exec web-ext lint --source-dir .output/firefox-mv3
 ```
 
-Linter może pokazać dwa rodzaje oczekiwanych ostrzeżeń:
+The linter may report two expected warning categories:
 
-- brak `gecko_android` celowo oznacza dystrybucję wyłącznie dla Firefox Desktop; linter mimo tego porównuje desktopowe `strict_min_version` z obsługą deklaracji danych na Androidzie;
-- Preact zawiera ogólną, nieużywaną przez BookFinder PL ścieżkę obsługi `dangerouslySetInnerHTML`. Kod aplikacji nie korzysta z tego API ani nie wstawia pobranej treści HTML do interfejsu. HTML własnych adapterów jest analizowany w odizolowanym dokumencie i służy tylko do odczytu tekstu oraz adresów.
+- `gecko_android` is intentionally omitted because BookFinder PL targets Firefox Desktop only. The linter can still compare the desktop `strict_min_version` with Android support for the built-in data collection declaration.
+- Preact contains a generic `dangerouslySetInnerHTML` handling path that BookFinder PL does not use. Application code does not insert downloaded HTML into the interface. Custom provider HTML is parsed in an isolated document and used only to read text and URLs.
+
+## Manual review
+
+No account is required.
+
+1. Install the extension and accept the data transmission consent.
+2. Open an individual book page on Lubimy Czytać or Goodreads.
+3. Confirm that the “Dostępność cyfrowa” panel appears.
+4. Verify the Legimi and Storytel result states and direct links.
+5. Open the extension settings to test a custom static HTML provider.
+
+Example pages:
+
+- `https://lubimyczytac.pl/ksiazka/5230343/projekt-hail-mary`
+- `https://www.goodreads.com/book/show/54493401-project-hail-mary`
