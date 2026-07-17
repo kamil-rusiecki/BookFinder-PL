@@ -1,15 +1,17 @@
-# Polityka prywatności BookFinder PL
+# BookFinder PL Privacy Policy
 
-Data obowiązywania: 16 lipca 2026 r.
+**English** | [Polski](./PRIVACY.pl.md)
 
-BookFinder PL nie prowadzi analityki, nie wyświetla reklam, nie używa linków afiliacyjnych i nie zapisuje historii oglądanych książek ani wyszukiwań.
+Effective date: July 16, 2026
 
-Po udzieleniu zgody rozszerzenie odczytuje z otwartej strony książki jej tytuł, autora i — jeśli jest dostępny — ISBN. Dane te są przekazywane wyłącznie do włączonych przez użytkownika dostawców w celu jednorazowego wyszukania książki. Adres strony źródłowej, dane konta i treść inna niż metadane książki nie są wysyłane przez rozszerzenie.
+BookFinder PL does not use analytics, display advertisements, include affiliate links, or retain a history of viewed books or searches.
 
-Wbudowanymi dostawcami są Legimi i Storytel. Użytkownik może dodać własne źródło HTML; Firefox poprosi wtedy o osobne uprawnienie do jego domeny. Usunięcie ostatniego źródła korzystającego z domeny powoduje próbę cofnięcia tego uprawnienia.
+After the user grants consent, the extension reads the title, author, and ISBN, when available, from the open book page. It sends only these book metadata to providers enabled by the user for a one-time availability search. The extension does not send the source page URL, account information, or page content unrelated to the book metadata.
 
-Rozszerzenie zapisuje lokalnie tylko decyzję o zgodzie, stan włączenia dostawców oraz konfiguracje własnych adapterów. Te informacje pozostają w pamięci rozszerzenia Firefoxa i nie są przesyłane do autora BookFinder PL.
+The built-in providers are Legimi and Storytel. A user can add a custom static HTML provider; Firefox then requests separate access to that provider's domain. Removing the last custom provider that uses a domain triggers an attempt to revoke the corresponding permission.
 
-Zgodę można zmienić w ustawieniach rozszerzenia. Bez zgody automatyczne zapytania nie są wykonywane.
+The extension stores only the consent choice, built-in provider state, and custom provider configurations locally in Firefox extension storage. This information is not sent to the author of BookFinder PL.
 
-Legimi, Storytel i źródła skonfigurowane przez użytkownika przetwarzają otrzymane zapytania zgodnie z własnymi zasadami prywatności.
+Consent can be changed in the extension settings. No automatic provider requests are made without consent.
+
+Legimi, Storytel, and providers configured by the user process received search requests according to their own privacy policies.
